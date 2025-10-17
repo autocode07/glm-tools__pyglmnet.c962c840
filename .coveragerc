@@ -1,0 +1,9 @@
+[run]
+branch = True
+source = pyglmnet
+include = */pyglmnet/*
+omit =
+    */setup.py
+    */pyglmnet/benchmarks.py
+    */pyglmnet/datasets.py
+    */pyglmnet/externals/*.py
