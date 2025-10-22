@@ -368,7 +368,7 @@ def simulate_glm(distr, beta0, beta, X, eta=2.0, random_state=None,
     return y
 
 
-class GLM(BaseEstimator):
+class GLM():
     """Class for estimating regularized generalized linear models (GLM).
     The regularized GLM minimizes the penalized negative log likelihood:
 
