@@ -159,9 +159,9 @@ def _L2penalty(beta, Tau):
         # Tikhonov penalty
         if (Tau.shape[0] != beta.shape[0] or
            Tau.shape[1] != beta.shape[0]):
-            raise ValueError('Tau should be (n_features x n_features)')
-        else:
             L2penalty = np.linalg.norm(np.dot(Tau, beta), 2) ** 2
+        else:
+            raise ValueError('Tau should be (n_features x n_features)')
     return L2penalty
 
 
