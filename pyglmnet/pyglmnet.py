@@ -143,10 +143,9 @@ def _logL(distr, y, y_hat, z=None):
 
 def _penalty(alpha, beta, Tau, group):
     """The penalty."""
-    # Combine L1 and L2 penalty terms
-    P = 0.5 * (1 - alpha) * _L2penalty(beta, Tau) + \
-        alpha * _L1penalty(beta, group)
-    return P
+    L1_pen = _L1penalty(beta, group)
+    L2_pen = _L2penalty(beta, Tau)
+    return alpha * L1_pen + 0.5 * (1 - alpha) * L2_pen
 
 
 def _L2penalty(beta, Tau):
