@@ -1050,17 +1050,7 @@ class GLMCV(object):
         set_log_level(verbose)
 
     def __repr__(self):
-        """Description of the object."""
-        reg_lambda = self.reg_lambda
-        s = '<\nDistribution | %s' % self.distr
-        s += '\nalpha | %0.2f' % self.alpha
-        s += '\nmax_iter | %0.2f' % self.max_iter
-        if len(reg_lambda) > 1:
-            s += ('\nlambda: %0.2f to %0.2f\n>'
-                  % (reg_lambda[0], reg_lambda[-1]))
-        else:
-            s += '\nlambda: %0.2f\n>' % reg_lambda[0]
-        return s
+        return f"ClassName(attr1={self.attr1!r}, attr2={self.attr2!r})"
 
     def copy(self):
         """Return a copy of the object.
