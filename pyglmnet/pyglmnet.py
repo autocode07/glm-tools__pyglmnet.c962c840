@@ -185,13 +185,8 @@ def _L1penalty(beta, group=None):
 
 def _loss(distr, alpha, Tau, reg_lambda, X, y, eta, group, beta):
     """Define the objective function for elastic net."""
-    n_samples = X.shape[0]
-    z = beta[0] + np.dot(X, beta[1:])
-    y_hat = _mu(distr, z, eta)
-    L = 1. / n_samples * _logL(distr, y, y_hat, z)
-    P = _penalty(alpha, beta[1:], Tau, group)
-    J = -L + reg_lambda * P
-    return J
+    """TODO: Implement this function"""
+    pass
 
 
 def _L2loss(distr, alpha, Tau, reg_lambda, X, y, eta, group, beta):
