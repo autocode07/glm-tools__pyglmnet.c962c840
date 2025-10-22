@@ -905,7 +905,7 @@ class GLM(BaseEstimator):
             return metrics.accuracy(y, yhat)
 
 
-class GLMCV(object):
+class GLMCV():
     """Class for estimating regularized generalized linear models (GLM)
     along a regularization path with warm restarts.
 
