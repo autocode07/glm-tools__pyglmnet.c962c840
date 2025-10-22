@@ -886,8 +886,7 @@ class GLM(BaseEstimator):
         if self.score_metric in ['accuracy']:
             if self.distr not in ['binomial', 'multinomial']:
                 raise ValueError(self.score_metric +
-                                 ' is only defined for binomial ' +
-                                 'or multinomial distributions')
+                                 ' is only defined for binomial ' + 'or multinomial distributions')
 
         y = np.asarray(y).ravel()
 
