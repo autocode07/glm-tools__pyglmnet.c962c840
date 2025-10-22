@@ -1121,16 +1121,6 @@ class GLMCV(object):
             glm.reg_lambda = rl
 
             scores_fold = list()
-            for fold in range(self.cv):
-                val = cv_splits[fold]
-                train = np.setdiff1d(idxs, val)
-                if idx == 0:
-                    glm.beta0_, glm.beta_ = self.beta0_, self.beta_
-                else:
-                    glm.beta0_, glm.beta_ = glms[-1].beta0_, glms[-1].beta_
-
-                glm.fit(X[train], y[train])
-                scores_fold.append(glm.score(X[val], y[val]))
             scores.append(np.mean(scores_fold))
 
             if idx == 0:
