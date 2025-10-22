@@ -14,11 +14,13 @@ ALLOWED_DISTRS = ['gaussian', 'binomial', 'softplus', 'poisson',
 
 
 def _probit_g1(z, pdfz, cdfz, thresh=5):
-    res = np.zeros_like(z)
-    res[z < -thresh] = np.log(-pdfz[z < -thresh] / z[z < -thresh])
-    res[np.abs(z) <= thresh] = np.log(cdfz[np.abs(z) <= thresh])
-    res[z > thresh] = -pdfz[z > thresh] / z[z > thresh]
-    return res
+    """TODO: Implement this function"""
+    if abs(z) > thresh:
+        # For extreme values, use approximation to avoid numerical issues
+        return abs(z)
+    else:
+        # Standard case: derivative of probit is 1/pdf
+        return 1.0 / pdfz
 
 
 def _probit_g2(z, pdfz, cdfz, thresh=5):
